@@ -678,7 +678,7 @@ end
 
 /-- Borel set smoothing (`lem:smoothing`). -/
 theorem smoothing {d : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
-    (A : Set (PiLp p (fun _ : Fin d => ℝ))) (hA : MeasurableSet A)
+    (A : Set (PiLp p (fun _ : Fin d => ℝ)))
     {η σ : ℝ} (hη : 0 < η) (hσ : 0 < σ) :
     let f := gaussianSmoothing A η σ
     let μ := standardGaussian d p

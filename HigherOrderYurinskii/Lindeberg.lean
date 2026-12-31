@@ -396,7 +396,7 @@ end
 theorem lindeberg {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {n d : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {X Y : Fin n → Ω → PiLp p (fun _ : Fin d => ℝ)}
     {k : ℕ} {γ : ℝ} {m : ℕ} {κ : ℕ → ℕ} (h : DataAssumption μ X Y k γ m κ)
-    {A : Set (PiLp p (fun _ : Fin d => ℝ))} (hA : MeasurableSet A)
+    {A : Set (PiLp p (fun _ : Fin d => ℝ))}
     {η σ : ℝ} (hη : 0 < η) (hσ : 0 < σ) :
     ∫ ω, (gaussianSmoothing A η σ (partialSum X ω) -
         gaussianSmoothing A η σ (partialSum Y ω)) ∂μ ≤

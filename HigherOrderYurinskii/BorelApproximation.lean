@@ -26,7 +26,7 @@ theorem borel_approximation (h : DataAssumption μ X Y k γ m κ)
   set φ := phi p d t
   have hσ : 0 < η / φ := div_pos hη hφ
   set f := gaussianSmoothing A η (η / φ)
-  obtain ⟨hf, -, -, hs⟩ := smoothing A hA hη hσ
+  obtain ⟨hf, -, -, hs⟩ := smoothing A hη hσ
   set ε := (standardGaussian d p {z | η / (η / φ) < ‖z‖}).toReal with hε
   have hε1 : ε ≤ Real.exp (-t ^ 2 / 2) := by
     have := gaussian_norm_tail h.d_pos (p := p) ht.le
@@ -73,7 +73,7 @@ theorem borel_approximation (h : DataAssumption μ X Y k γ m κ)
           rw [integral_add (integrable_const _) ((hind hTm hBm).1.const_mul _),
             integral_const_mul, (hind hTm hBm).2]
           simp
-  have hL := lindeberg h hA hη hσ
+  have hL := lindeberg (A := A) h hη hσ
   rw [integral_sub (hfi hSm) (hfi hTm), one_div_div] at hL
   have hp1 : μ.real {ω | partialSum X ω ∈ A} ≤ 1 := measureReal_le_one
   have hp2 : 0 ≤ μ.real {ω | partialSum Y ω ∈ Metric.thickening (3 * η) A} := measureReal_nonneg
